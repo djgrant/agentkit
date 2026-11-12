@@ -8,10 +8,10 @@ description: Publish an RFC from a repo's rfcs/ folder as a GitHub issue, with i
 From the root of the repo that holds `rfcs/` and `.explainers/rfcs/`, run:
 
 ```sh
-sh "$(ak where skill publishing-rfcs)/scripts/publish-rfc.sh" <rfc-number> <owner/repo> <video>
+sh "$(ak where skill publishing-rfcs)/scripts/publish-rfc.sh" <rfc-number> <owner/repo> [video]
 ```
 
-`<owner/repo>` is the GitHub repo of the `origin` remote. `<video>` is the explainer to embed, usually `.explainers/rfcs/<rfc-file-name>.mp4`. If several videos match the RFC, ask the user which one to use.
+`<owner/repo>` is the GitHub repo of the `origin` remote. `[video]` is the explainer to embed, usually `.explainers/rfcs/<rfc-file-name>.mp4`. If several videos match the RFC, ask the user which one to use. If the RFC has no explainer, leave the argument out. The issue then has the RFC body and no video or transcript.
 
 The issue looks like https://github.com/notationlabs/yieldstar/issues/44:
 

@@ -3,7 +3,10 @@ set -eu
 
 n=$(echo "$1" | sed 's/^0*//')
 repo=$2
-video=$(cd "$(dirname "$3")" && pwd)/$(basename "$3")
+video=
+if [ -n "${3:-}" ]; then
+  video=$(cd "$(dirname "$3")" && pwd)/$(basename "$3")
+fi
 catalog=${LENS_CATALOG:-$HOME/Repos/operations/lenses-catalog/github}
 
 # The RFC number keeps the padding of the file name: 001 in one repo, 0001 in another.
@@ -11,7 +14,7 @@ rfc=$(ls rfcs/*.md 2>/dev/null | awk -F/ -v n="$n" '{ split($2, p, "-"); if (p[1
 [ -n "$rfc" ] || { echo "no RFC $n in $PWD/rfcs" >&2; exit 1; }
 base=$(basename "$rfc" .md)
 num=${base%%-*}
-[ -f "$video" ] || { echo "no video at $video" >&2; exit 1; }
+[ -z "$video" ] || [ -f "$video" ] || { echo "no video at $video" >&2; exit 1; }
 
 # Some H1s already start with "RFC: ", which would double up with the "RFC <num>: " prefix.
 title="RFC $num: $(sed -n 's/^# //p' "$rfc" | head -1 | sed 's/^RFC[^:]*: *//')"
@@ -30,39 +33,48 @@ else
   { printf '## Abstract\n\n'; cat "$work/rfc.md"; } > "$work/body.md"
 fi
 
-# The video's transcript, collapsed under the video, so agents working from the
-# issue can read it. Footnotes are inlined: GitHub would render them at the very
-# bottom of the issue.
-transcript=${video%.*}.md
-[ -f "$transcript" ] || transcript=.explainers/rfcs/$base.md
-: > "$work/transcript.md"
-if [ -f "$transcript" ]; then
-  { printf '<details>\n<summary>Video transcript</summary>\n\n'
-    sed '1{/^# /d;}' "$transcript" | sed '/^Narration for /d' \
-      | perl -0777 -pe 'my %n; s/^\[\^(\w+)\]:[ \t]*(.*)\n?/$n{$1}=$2; ""/gme; s/\[\^(\w+)\]/exists $n{$1} ? " ($n{$1})" : $&/ge; s/\s+\z/\n/' \
-      | sed '/./,$!d'
-    printf '\n</details>\n'; } > "$work/transcript.md"
-fi
+if [ -n "$video" ]; then
+  # The video's transcript, collapsed under the video, so agents working from the
+  # issue can read it. Footnotes are inlined: GitHub would render them at the very
+  # bottom of the issue.
+  transcript=${video%.*}.md
+  [ -f "$transcript" ] || transcript=.explainers/rfcs/$base.md
+  : > "$work/transcript.md"
+  if [ -f "$transcript" ]; then
+    { printf '<details>\n<summary>Video transcript</summary>\n\n'
+      sed '1{/^# /d;}' "$transcript" | sed '/^Narration for /d' \
+        | perl -0777 -pe 'my %n; s/^\[\^(\w+)\]:[ \t]*(.*)\n?/$n{$1}=$2; ""/gme; s/\[\^(\w+)\]/exists $n{$1} ? " ($n{$1})" : $&/ge; s/\s+\z/\n/' \
+        | sed '/./,$!d'
+      printf '\n</details>\n'; } > "$work/transcript.md"
+  fi
 
-# GitHub caps free-plan video attachments at 10 MB: two-pass encode to ~9.5 MB at 720p.
-duration=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$video")
-vkbps=$(awk -v d="$duration" 'BEGIN { printf "%d", 9.5 * 8 * 1024 * 1024 / 1000 / d - 48 - 8 }')
-(cd "$work" && ffmpeg -y -v error -i "$video" -vf scale=1280:-2 -c:v libx264 -preset slow \
-  -b:v "${vkbps}k" -pass 1 -an -f mp4 /dev/null \
-  && ffmpeg -y -v error -i "$video" -vf scale=1280:-2 -c:v libx264 -preset slow \
-  -b:v "${vkbps}k" -pass 2 -c:a aac -b:a 48k -ac 1 -movflags +faststart "$base.mp4")
+  # GitHub caps free-plan video attachments at 10 MB: two-pass encode to ~9.5 MB at 720p.
+  duration=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$video")
+  vkbps=$(awk -v d="$duration" 'BEGIN { printf "%d", 9.5 * 8 * 1024 * 1024 / 1000 / d - 48 - 8 }')
+  (cd "$work" && ffmpeg -y -v error -i "$video" -vf scale=1280:-2 -c:v libx264 -preset slow \
+    -b:v "${vkbps}k" -pass 1 -an -f mp4 /dev/null \
+    && ffmpeg -y -v error -i "$video" -vf scale=1280:-2 -c:v libx264 -preset slow \
+    -b:v "${vkbps}k" -pass 2 -c:a aac -b:a 48k -ac 1 -movflags +faststart "$base.mp4")
+fi
 
 # A rerun rewrites the existing issue, so an issue left without its video can be repaired.
 if [ -n "$existing" ]; then
   issue=$existing
   url=https://github.com/$repo/issues/$issue
-  gh issue edit "$issue" -R "$repo" --title "$title" >/dev/null
+  gh issue edit "$issue" -R "$repo" --title "$title" --body-file "$work/body.md" >/dev/null
   echo "updating $url" >&2
 else
   url=$(gh issue create -R "$repo" --title "$title" --label enhancement --body-file "$work/body.md")
   issue=${url##*/}
   echo "created $url" >&2
 fi
+
+if [ -z "$video" ]; then
+  rm -rf "$work"
+  echo "$url"
+  exit 0
+fi
+
 echo "compressed video: $work/$base.mp4" >&2
 
 result=$(lens call github/issue-attachment --catalog "$catalog" --allow-writes --timeout-ms 300000 \
