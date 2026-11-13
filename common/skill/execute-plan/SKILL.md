@@ -11,11 +11,13 @@ When you delegate initial tasks don't overprescribe the task – the subagent's 
 
 ## 2. Review
 
-After the work is complete, spawn a sub-agent to review. 
+After the work is complete:
 
-You should decide which review items should be remediated. Depending on the size of the review items you can fix yourself (quick fixes), delegate to a sub-agent, or delegate to multiple sub-agents.
+- Spawn a sub-agent to review. 
+- Decide which review items should be remediated. Depending on the size of the review items you can fix yourself (quick fixes), delegate to a sub-agent, or delegate to multiple sub-agents.
+- Repeat the review process up to three or four times. 
 
-Repeat the review process up to three or four times. If the reviews go round in circles or back and forth between different approaches, then there is a design problem that needs to be yielded to the human. A successful round of review will converge on a neat solution. It often looks like: bugs on the first round, simplifications on the second round, and nits on the third.
+If the reviews go round in circles or back and forth between different approaches, then there is a design problem that needs to be yielded to the human. A successful round of review will converge on a neat solution. It often looks like: bugs on the first round, simplifications on the second round, and nits on the third.
 
 ## Prompts
 
