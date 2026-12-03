@@ -13,6 +13,8 @@ Follow these rules when you write or review comments:
 
 - Comments should describe things that are not obvious from the code.
 - Comments should not duplicate the code.
+- Good comments do not excuse unclear code.
+- If you can't write a clear comment, there may be a problem with the code.
 - Avoid merely restating the property or parameter name.
 - Comments should be at a different level of detail than code.
 - Comments should dispel confusion, not cause it.
@@ -20,11 +22,6 @@ Follow these rules when you write or review comments:
 - Add comments when fixing bugs.
 - Use comments to mark incomplete implementations.
 - Code will _usually_ benefit from more documentation than just variable names though!
-
-## Comments and code quality
-
-- Good comments do not excuse unclear code.
-- If you can't write a clear comment, there may be a problem with the code.
 
 ## Links
 
@@ -49,16 +46,6 @@ Follow these rules when you write or review comments:
 - They _must_ use multiple single-line comments (`//`-style), not block comment style (`/* */`).
 - Comments are not enclosed in boxes drawn with asterisks or other characters.
 - If a single-line comment overflows into multiple lines, it _must_ use the multi-line style with `/**` and `*/` on their own lines.
-
-## JSDoc syntax
-
-- Many tools extract metadata from JSDoc comments to perform code validation and optimization. As such, these comments _must_ be well-formed.
-- JSDoc is written in Markdown, though it _may_ include HTML when necessary.
-- Google style allows a subset of JSDoc tags.
-- Most tags must occupy their own line, with the tag at the beginning of the line.
-- Line-wrapped block tags are indented four spaces.
-- Wrapped description text _may_ be lined up with the description on previous lines, but this horizontal alignment is discouraged.
-- Do not indent when wrapping a `@desc` or `@fileoverview` description.
 
 ## What to document with JSDoc
 
