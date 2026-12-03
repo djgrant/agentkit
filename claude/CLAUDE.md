@@ -12,7 +12,7 @@ Do not describe what it self evident in the code. load-bearing/surprising behavi
 
 The only excception are code comments that are there for the purpose of intellisense etc.
 
-Comments describing fucntion behaviour generally go above the function. Commonents on a paramters, above the paramter.
+Comments describing function behaviour generally go above the function. Commonents on a paramters, above the paramter.
 
 ## Writing
 
