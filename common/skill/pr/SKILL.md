@@ -79,11 +79,13 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 Concrete evidence that the change works.
 
-First ask yourself: what does this PR change/introduce?
-Then ask: how do we prove it worked and measure that?
-Then ask: what are the results and how do we present them clearly?
+Ask yourself: 
+1. What functionality does this PR change/introduce?
+2. How do we prove that it works? And how do you measure that?
+3. What result would demonstrate the functionality is broken?
+4. How do we present the results clearly?
 
-If you can't answer the above clearly, don't make up evidence. Mark it as pending in the PR, and respond that evidence gathered.
+Now, if you can't answer the above in a straight foward way, don't make up evidence. Just mark the section as pending, and escalate that there are issues with evidence.
 
 In terms of presenting: 
 - Screenshots are S-tier - when the environment is set up for it and the change is visual.
