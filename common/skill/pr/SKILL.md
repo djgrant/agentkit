@@ -30,11 +30,7 @@ Use this template for writing the PR body:
 
 ## Evidence
 
-**Before:**
-{observable behaviour – use screenshots if relevant}
-
-**After:**
-{same as above}
+{what needed to be provded; how it was measured; the results}
 
 ## Merge Danger
 
@@ -81,11 +77,11 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 ### Evidence
 
-Concrete evidence that the change works. Show a before and after.
+Concrete evidence that the change works.
 
 First ask yourself: what does this PR change/introduce?
-Then ask: how do we know that this change is effective/correct?
-Then ask: how do we show that evidence most clearly?
+Then ask: how do we prove it worked and measure that?
+Then ask: what are the results and how do we present them clearly?
 
 If you can't answer the above clearly, don't make up evidence. Mark it as pending in the PR, and respond that evidence gathered.
 
