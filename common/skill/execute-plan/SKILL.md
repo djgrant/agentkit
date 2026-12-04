@@ -21,6 +21,14 @@ After the work is complete:
 
 If the reviews go round in circles or back and forth between different approaches, then there is a design problem that needs to be yielded to the human. A successful round of review will converge on a neat solution. It often looks like: bugs on the first round, simplifications on the second round, and nits on the third.
 
+## 3. Housekeeping
+
+When all steps are complete, get a subagent to use the code-comments skill to review and fix the comments.
+
+## 4. PR
+
+When the user asks for a PR, draft the PR yourself, then get a subagent to use the pr skill to review and fix the PR body.
+
 ## Prompts
 
 First review:
