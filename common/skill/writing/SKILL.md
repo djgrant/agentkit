@@ -34,7 +34,7 @@
 - Before: One token protects every object
   After: The same token protects every object
 - Before: holds one WebSocket
-  After: holds a WebSocket
+  After: keeps a WebSocket open
 - Before: is one message and one reply
   After: is a message, and the object answers it with a reply
 - Before: the call must not run twice
@@ -42,13 +42,13 @@
 - Before: The first message of a connection carries a protocol version.
   After: A process sends its protocol version when it connects.
 - Before: What holds when two users deploy at the same time
-  After: What holds when several users deploy at the same time
+  After: What stays true when several users deploy at the same time
 - Before: An execution has one live lease
-  After: The lease of an execution has a single holder
+  After: The lease of an execution has a single owner
 - Before: Each claim is one transaction in one single-threaded object
   After: The object runs each claim as a transaction, and runs its requests in sequence
 - Before: does not give a lease to two processes
-  After: does not change who holds a lease
+  After: does not change who owns a lease
 - Before: Two deploys of one deployment run one after another
   After: Deploys of the same deployment run in sequence
 - Before: A repeated call runs once
@@ -66,6 +66,6 @@
 - Before: bills 20 incoming messages as one request
   After: bills 20 incoming messages as a single request
 - Before: because the first call holds the lease
-  After: because the earlier call holds the lease
+  After: because the earlier call owns the lease
 - Before: One object for each deployment.
   After: An object for each deployment.
