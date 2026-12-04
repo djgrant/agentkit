@@ -52,7 +52,7 @@
   },
   "enabledPlugins": {
     "swift-lsp@claude-plugins-official": true,
-    "figma@claude-plugins-official": true
+    "stripe@anthropic-plugin-directory": true
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
