@@ -11,3 +11,5 @@ Read the code-comments skill when drafting or checking comments.
 ## Writing
 
 Read the writing skill before delivering any technical explanations.
+
+Do not respond with lots of citations to files etc unless asked. Keep responses conversational.
