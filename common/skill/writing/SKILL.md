@@ -1,71 +1,40 @@
-## "Nothing", "no", "never", "either"
+## Writing
 
-- Before: It runs no workflow code, has no alarm and claims nothing.
-  After: It does not run workflow code, set an alarm or claim executions.
-- Before: Nothing on Cloudflare needs to decide when anything runs. It only needs to store.
-  After: Cloudflare does not need to decide when an execution runs. It only needs to store the records.
-- Before: the repeat returns nothing
-  After: A repeated claimDue returns an empty list
-- Before: D1 has a REST API and needs no Worker.
-  After: A local process can call D1 through its REST API, so D1 does not need a Worker.
-- Before: D1's API has no transaction that spans a read and a later write
-  After: D1's API cannot keep a transaction open between a read and a later write
-- Before: it has no live lease
-  After: its lease has ended
-- Before: stops and never returns
-  After: stops and does not return
-- Before: Deploys of different deployments never wait for each other
-  After: A deploy does not wait for a deploy of a different deployment
-- Before: a reply can be lost on either
-  After: a reply can be lost on a WebSocket and on an HTTP request
+Use a plain, spoken register – boring but clear. 
 
-## Counts and ordinals
+Write for someone who doesn't have English as their first language, so simple sentences, but do not shy away from using proper technical terms. 
 
-- Before: The first store is a Durable Object
-  After: The store that we build now is a Durable Object
-- Before: The first user is Notation.
-  After: We build this for Notation.
-- Before: share one state
-  After: share the same state
-- Before: One Worker and one Durable Object class
-  After: A Worker with a Durable Object class
-- Before: There is one runtime object for each deployment.
-  After: Each deployment has its own runtime object.
-- Before: One token protects every object
-  After: The same token protects every object
-- Before: holds one WebSocket
-  After: keeps a WebSocket open
-- Before: is one message and one reply
-  After: is a message, and the object answers it with a reply
-- Before: the call must not run twice
-  After: the call must not run again
-- Before: The first message of a connection carries a protocol version.
-  After: A process sends its protocol version when it connects.
-- Before: What holds when two users deploy at the same time
-  After: What stays true when several users deploy at the same time
-- Before: An execution has one live lease
-  After: The lease of an execution has a single owner
-- Before: Each claim is one transaction in one single-threaded object
-  After: The object runs each claim as a transaction, and runs its requests in sequence
-- Before: does not give a lease to two processes
-  After: does not change who owns a lease
-- Before: Two deploys of one deployment run one after another
-  After: Deploys of the same deployment run in sequence
-- Before: A repeated call runs once
-  After: A repeated call does not run again
-- Before: Notation must decide two cases itself
-  After: Notation must decide these cases itself
-- Before: the two exports above
-  After: RuntimeObject, runtimeFetch
-- Before: The first idea was a fifth destination
-  After: An earlier idea was another destination
-- Before: writes in one transaction
-  After: writes in the same transaction
-- Before: the Worker is invoked once for the connection
-  After: the Worker is invoked for the connection and not for each call
-- Before: bills 20 incoming messages as one request
-  After: bills 20 incoming messages as a single request
-- Before: because the first call holds the lease
-  After: because the earlier call owns the lease
-- Before: One object for each deployment.
-  After: An object for each deployment.
+Describe behaviour in simple procedural language. 
+
+Avoid rhetorical flourishes. 
+
+Write for a reader who hasn't seen your context. 
+
+### Banned speech
+
+Do not turn data or abstractions into actors.
+
+Do not count points e.g. "Two are true, and one is undecided" – this is useless. A better structure is to start with the conclusion, substantiate it, then say why the conclusion holds.
+
+Do not hang statements off counts and ordinals – "one", "none", "the first" etc – when you can refer to the actual thing. Examples:
+  - Bad: "share one state"
+  - Better: "share the same state"
+  - Bad: "One token protects every object"
+  - Better: "All of the objects are protected by the same token"
+  - Bad: "An execution has one live lease"
+  - Better: "Each lease has one execution owner"
+  - Bad: "D1's API has no transaction that spans a read and a later write"
+  - Better: "D1's API cannot keep a transaction open between a read and a later write"
+
+Do not use "nothing" casually when the inverse would make the point clearer. Example: 
+  - Bad: "Nothing on Cloudflare needs to decide when anything runs."
+  - Better: "Cloudflare is not responsible for deciding when an execution runs."
+  - Best: "The local Node client is responsible for deciding when an execution runs."
+
+Do not use amiguous words in places where specific behaviour is being described. Using "holds" as an example:
+  - Bad: "holds one WebSocket"
+  - Better: "keeps a WebSocket open"
+  - Bad: "What holds when two users deploy at the same time"
+  - Better: "What stays true when several users deploy at the same time"
+  - Bad: "because the first call holds the lease"
+  - Better: "the first call received by the server is assigned a lease"
