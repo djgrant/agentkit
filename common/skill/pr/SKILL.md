@@ -65,7 +65,13 @@ Don't over explain it, we can get into more detail later. Do not overcompact the
 
 ### Public API
 
-Make sure you show enough of the code to be able to understand its context. Do wrap code inside its function declaration, and do show where referenced variables come from e.g. function parameter, import etc. You do not need to include unrelated lines within a function declaration example.
+Make sure you show enough of the code to be able to understand its context. 
+
+Do wrap code inside its function declaration, and do show where referenced variables come from e.g. function parameter, import etc. 
+
+You do not need to include unrelated lines within a function declaration example.
+
+Prose and comments are used for signposting and points that cannot be expressed with code. Do not make the reader try to reconstruct a code sample out of prose explanations.
 
 #### Guidance
 
@@ -77,11 +83,16 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 Concrete evidence that the change works. Show a before and after.
 
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
+First ask yourself: what does this PR change/introduce?
+Then ask: how do we know that this change is effective/correct?
+Then ask: how do we show that evidence most clearly?
 
-Execution-based evidence is A-tier. Test results, console output. 
+If you can't answer the above clearly, don't make up evidence. Mark it as pending in the PR, and respond that evidence gathered.
 
-F-tier is just copying all the tests into this section.
+In terms of presenting: 
+- Screenshots are S-tier - when the environment is set up for it and the change is visual.
+- Execution-based evidence is A-tier. Test results, console output. 
+- F-tier is just copying all the tests into this section.
 
 ## Exclude
 
