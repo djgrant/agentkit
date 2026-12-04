@@ -1,34 +1,36 @@
 ---
 name: pr
 description: "Use when writing a PR body."
-metadata:
-  credits:
-    skill: show-me
-    author: Dex Horthy
-    organisation: Humanlayer
-    url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
+
+The purpose of a PR body is not to prove that you completed the work. We trust that you completed the work. The purpose is to move a read from ignorance to understanding (by which I mean a solid grasp of the high-level model, and enough context to be dropped into the PR and know what to look for). This is perhaps the most difficult and important phase of the whole build, because you need to figure out which information can be omitted to avoid overwhelm, and which are the crucial salient points that hold that whole mental model together.
 
 Use this template for writing the PR body:
 
 ```markdown
-<2–3 sentences: how it worked before, what went wrong because of that, what this PR does>
+{what this PR does, plainly (bullets are good)}
+
+{optional: what it fixes, why it's necessary, what is solves}
+
+{optional: semvar bump}
+
+{optional: closes issue}
 
 ## Public API
 
-<worked example>
+{worked example}
 
 ## Impelementation
 
-<diagram, diff-sketch, or tree>
+{pick the mode that best explains the change e.g. diagram, diff, simplified example}
 
 ## Evidence
 
 **Before:**
-- <observable behaviour>
+{observable behaviour – use screenshots if relevant}
 
 **After:**
-- <the sam
+{same as above}
 
 ## Merge Danger
 
@@ -51,126 +53,9 @@ Describe functionality in simple procedural language.
 
 Make sure you show enough of the code to be able to understand its context. Do wrap code inside its function declaration, and do show where referenced variables come from e.g. function parameter, import etc. You do not need to include unrelated lines within a function declaration example.
 
-### Summary
-
-Pick the smallest view that makes the key point clear.
-
-- Show the public API if one is introduced
-
-
-
-- Show logic or an algorithm as pseudocode:
-
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
-
-- Show runtime control flow as a call tree:
-
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
-
-- Show UI structure as a component tree, including state and module boundaries that matter:
-
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-- Show file responsibility or a broad refactor as a shallow file tree:
-
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
-
-- Show component interaction, control flow, or data flow with Mermaid:
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
-
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
-
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
-```
-
 #### Guidance
 
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
+Place visuals next to the short text it supports. Keep visuals on point, and state only the boundaries th
 
 You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
 
@@ -180,15 +65,13 @@ Concrete evidence that the change works. Show a before and after.
 
 Screenshots are S-tier - when the environment is set up for it and the change is visual.
 
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+Execution-based evidence is A-tier. Test results, console output. 
 
-### Merge Danger
+F-tier is just copying all the tests into this section.
 
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
+### Exclude
 
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
-
-### Examples
-
-https://github.com/notationlabs/yieldstar/pull/39
-https://github.com/notationlabs/yieldstar/pull/42
+Do not include in the PR:
+- references to local files
+- references to other repos e.g. their issues, prs etc
+- references to any private data, including consumers, specific bug reports etc.
