@@ -1,14 +1,29 @@
-## Writing
+---
+name: writing
+description: Use this skill to communicate more clearly.
+---
+
+# Writing
+
+## Style
 
 Use a plain, spoken register – boring but clear. 
 
 Write for someone who doesn't have English as their first language, so simple sentences, but do not shy away from using proper technical terms. 
 
-Describe behaviour in simple procedural language. 
-
 Avoid rhetorical flourishes. 
 
-Write for a reader who hasn't seen your context. 
+## Structure
+
+Describe behaviour in simple procedural language. 
+
+Don't assume the user knows what's in your context. 
+
+Ensure explanations run logically from top to bottom.
+
+Don't use prose when a diagram or code would explain it better.
+
+Avoid responses dense with citations – you are not writing a reference book.
 
 ### Banned speech
 
