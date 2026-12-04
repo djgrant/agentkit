@@ -8,7 +8,7 @@ The purpose of a PR body is not to prove that you completed the work. We trust t
 Use this template for writing the PR body:
 
 ```markdown
-{what this PR does, plainly (bullets are good)}
+{what this PR does, plainly (bullets are better than long paragraphs of prose)}
 
 {optional: what it fixes, why it's necessary, what is solves}
 
