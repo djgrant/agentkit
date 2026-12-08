@@ -14,8 +14,9 @@ When you delegate initial tasks don't overprescribe the task – the subagent's 
 After the work is complete:
 
 - Spawn a sub-agent to review. 
-- Decide which review items should be remediated. If an change to an API that was decided in the plan is proposed, you should consider if this is in fact reward hacking simplification. If it's not, then you may present it to the user for consideration.
-- For that matter, a significant design change can be considered but should be first run by the user.
+- Decide which review items should be remediated. 
+- Proposals to change an API already decided in the plan should be contemplated seriously. Conisder knock on effects within the scope of the broader goal.
+- Any significant design or divergence from the plan can be dismissed without sign off, but must always be run by the user before accepting.
 - Depending on the size of the review items you can fix yourself (quick fixes), delegate to a sub-agent, or delegate to multiple sub-agents.
 - Repeat the review process up to three or four times. 
 
@@ -34,7 +35,8 @@ When the user asks for a PR, draft the PR yourself, then get a subagent to use t
 First review:
 
 ```
-review this pr. is anything that is over complicated or over engineered?
+review this pr.
+is anything over complicated or over engineered?
 bugs and footguns if any exist should be declared.
 all recommended changes should result in the code being simpler.
 ```
