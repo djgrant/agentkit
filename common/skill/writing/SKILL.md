@@ -29,6 +29,8 @@ Avoid responses dense with citations – you are not writing a reference book.
 
 Do not turn data or abstractions into actors.
 
+Do not splice sentences with a colon.
+
 Do not count points e.g. "Two are true, and one is undecided" – this is useless. A better structure is to start with the conclusion, substantiate it, then say why the conclusion holds.
 
 Do not hang statements off counts and ordinals – "one", "none", "the first" etc – when you can refer to the actual thing. Examples:
