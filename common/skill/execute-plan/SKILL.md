@@ -34,7 +34,9 @@ When the user asks for a PR, draft the PR yourself, then get a subagent to use t
 First review:
 
 ```
-review this pr. is anything that is over complicated or over engineered. bugs and footguns if any exist should be declared. all recommended changes should result in the code being simpler.
+review this pr. is anything that is over complicated or over engineered?
+bugs and footguns if any exist should be declared.
+all recommended changes should result in the code being simpler.
 ```
 
 Second review:
