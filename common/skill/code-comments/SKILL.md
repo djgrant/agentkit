@@ -9,6 +9,10 @@ sources:
 
 Follow these rules when you write or review comments:
 
+## General
+
+- Follow the rules in the writing skill.
+
 ## What to comment
 
 - Comments should describe things that are not obvious from the code.
