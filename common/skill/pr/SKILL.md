@@ -11,4 +11,4 @@ Comply with the writing skill.
 
 Use ./template.md and ./template-guidance.md.
 
-Once done, check your own work against, review-criteria.md and then get a sub-agent to do the same.
+Once done, check your own work against, review-criteria.md.
