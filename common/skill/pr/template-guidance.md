@@ -24,6 +24,8 @@ You do not need to include unrelated lines within a function declaration example
 
 Prose and comments are used for signposting and points that cannot be expressed with code. Do not make the reader try to reconstruct a code sample out of prose explanations.
 
+Where you are showing an example of a nested data structure, ensure that you include the parent fields so that the reviewer can located the snippets position.
+
 #### Guidance
 
 Place visuals next to the short text it supports. Keep visuals on point, and state only the boundaries th
@@ -42,10 +44,10 @@ Ask yourself:
 
 Now, if you can't answer the above in a straight foward way, don't make up evidence. Just mark the section as pending, and escalate that there are issues with evidence.
 
-In terms of presenting: 
-- Screenshots are S-tier - when the environment is set up for it and the change is visual.
-- Execution-based evidence is A-tier. Test results, console output. 
-- F-tier is just copying all the tests into this section.
+Good examples of evidence:
+- Screenshots when the environment is set up for it and the change is visual.
+- Hypothesis, experiement, results.
+- Execution-based results.
 
 ## Exclude
 
