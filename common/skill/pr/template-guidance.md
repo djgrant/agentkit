@@ -1,6 +1,19 @@
+# PR Template Guidance
+
+## General
+
 Skip all preambles and keep prose brief. 
 
 Describe functionality in simple procedural language.
+
+Use bullets if it helps split it up cleanly. (Bullets always follow an opening expression).
+
+Use diagrams for anything that benefits from a visual representation, such as:
+- data flows or control flow
+- a before/after comparison, with each case on its own row
+- a timeline with one lane per actor
+
+## Sections
 
 ### Deliverables
 
@@ -9,8 +22,6 @@ This is a list of the deliverables, at a glance. It is not a list of every task.
 It is imperative that the rationale for the change is justified. If you cannot justify the change, you must immediately abort the task as this is indicitive that the PR may be ill-conceived or that the proof is required.
 
 You might want to split it into what does it enable the consumer to do, and what was built to enable that. 
-
-Use bullets if it helps split it up cleanly. (Bullets always follow an opening expression).
 
 Don't over explain it, we can get into more detail later. Conversely, do not overcompact the explanation into something that reads like jargon. If at this point you are confused about what was built and why, abort and yield.
 
@@ -25,12 +36,6 @@ You do not need to include unrelated lines within a function declaration example
 Prose and comments are used for signposting and points that cannot be expressed with code. Do not make the reader try to reconstruct a code sample out of prose explanations.
 
 Where you are showing an example of a nested data structure, ensure that you include the parent fields so that the reviewer can located the snippets position.
-
-#### Guidance
-
-Place visuals next to the short text it supports. Keep visuals on point, and state only the boundaries th
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
 
 ### Evidence
 
