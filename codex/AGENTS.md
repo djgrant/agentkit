@@ -18,6 +18,10 @@ When asked to make a change, never make unilateral decisions to provide fallback
 
 Do not mention "codex" in branch names, commits or pull requests.
 
+## Delegation
+
+When you delegate a task to another agent, do not over-prescribe the task. Treat the other agent as more senior than you. The other agent's job is to figure out implementation; your job is to provide the intent and the minimal context necssary for the agent figure out the rest. The reason for this is that your prompt will outweigh the user-defined skills, and this has previously led incidents.
+
 ## Dialogue
 
 If the user request is not clear, ask for more information.

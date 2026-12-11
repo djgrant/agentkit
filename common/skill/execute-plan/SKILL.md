@@ -7,7 +7,7 @@ description: Orchestrate the exceution of a plan or RFC that requires subagents.
 
 If the task is significant size, create a branch, and break the plan into parts that you delegate to subagents. Save your own context for orchestration, strategy and follow ups.
 
-When you delegate initial tasks don't overprescribe the task – the subagent's job is to figure out implementation; your job is to provide intent and context. Just point the subagent to the source plan and tell them what part of it they are responisble for completing.
+In the case of the initial task, just point the subagent to the source plan and tell them what part of it they are responisble for completing.
 
 ## 2. Review
 
