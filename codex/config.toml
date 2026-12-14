@@ -22,6 +22,9 @@ hooks = true
 shell_snapshot = true
 js_repl = false
 
+[plugins."unified-computer-use@openai-bundled"]
+enabled = false
+
 [notice]
 hide_gpt5_1_migration_prompt = true
 hide_full_access_warning = true
