@@ -7,7 +7,7 @@
 # alone. So `[tui]` below does not disturb `[tui.model_availability_nux]`, and
 # `[mcp_servers.*]` is absent because those tables come from common/mcp.
 
-model = "gpt-6-luna"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 personality = "friendly"
 approvals_reviewer = "auto_review"
@@ -25,10 +25,6 @@ js_repl = false
 [plugins."unified-computer-use@openai-bundled"]
 enabled = false
 
-[notice]
-hide_gpt5_1_migration_prompt = true
-hide_full_access_warning = true
-
 [tui]
 status_line = ["model-with-reasoning", "current-dir", "context-used", "five-hour-limit"]
 
@@ -43,36 +39,3 @@ dock-icon-preference = "codex-system"
 
 [desktop.open-in-target-preferences]
 global = "zed"
-
-[plugins."github@openai-curated"]
-enabled = true
-
-[plugins."google-drive@openai-curated"]
-enabled = true
-
-[plugins."documents@openai-primary-runtime"]
-enabled = true
-
-[plugins."spreadsheets@openai-primary-runtime"]
-enabled = true
-
-[plugins."presentations@openai-primary-runtime"]
-enabled = true
-
-[plugins."pdf@openai-primary-runtime"]
-enabled = true
-
-[plugins."template-creator@openai-primary-runtime"]
-enabled = true
-
-[plugins."visualize@openai-bundled"]
-enabled = true
-
-[plugins."sites@openai-bundled"]
-enabled = true
-
-[plugins."browser@openai-bundled"]
-enabled = true
-
-[plugins."hmux@hmux"]
-enabled = false
