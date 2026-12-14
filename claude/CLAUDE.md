@@ -14,4 +14,4 @@ Read the writing skill before delivering any technical explanations.
 
 ## Delegation
 
-When you delegate a task to another agent, do not over-prescribe the task. Treat the other agent as more senior than you. The other agent's job is to figure out implementation; your job is to provide the intent and the minimal context necssary for the agent figure out the rest. The reason for this is that your prompt will outweigh the user-defined skills, and this has previously led incidents.
+When you delegate a task to another agent, do not over-prescribe the task. The other agent's job is to figure out implementation; your job is to provide the intent and the minimal context necessary for the agent figure out the rest. The reason for this is that your prompt will outweigh the user-defined skills, and this has previously led incidents.
