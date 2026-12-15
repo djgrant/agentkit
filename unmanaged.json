@@ -1,5 +1,5 @@
 {
-  "$comment": "Entries explicitly left unmanaged during `pok sync`. MCP exceptions live in common/mcp/servers.json because they are scoped to that manifest; filesystem entries are recorded here by harness and format.",
+  "$comment": "Entries explicitly left unmanaged during `pok sync`. MCP exceptions live in mcp/servers.json because they are scoped to that manifest; filesystem entries are recorded here by harness and format.",
   "links": {
     "claude": {
       "skill": [

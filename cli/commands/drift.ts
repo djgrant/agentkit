@@ -1,6 +1,7 @@
 import { defineCommand } from "@pokit/core";
 import { homedir } from "node:os";
 import { manifest } from "../lib/mcp.ts";
+import { instructionFiles } from "../lib/instructions.ts";
 import { links } from "../lib/links.ts";
 import { mergedConfig } from "../lib/merge.ts";
 import { files } from "../utils/fs.ts";
@@ -27,15 +28,13 @@ export const command = defineCommand({
     r.reporter.markdown(md.table(["Harness", "Status", "Changes"], mcpRows));
 
     const merges = mergedConfig.files();
-    if (merges.length) {
-      const rows = merges.map((merged) => {
-        const synced = mergedConfig.inSync(merged);
-        drifted ||= !synced;
-        return [md.code(merged.harness), md.code(merged.file), synced ? "in sync" : "drifted"];
-      });
-      r.reporter.step("Config");
-      r.reporter.markdown(md.table(["Harness", "File", "Status"], rows));
-    }
+    const configs = [...merges.map((m) => ({ ...m, synced: mergedConfig.inSync(m) })), ...instructionFiles()];
+    const rows = configs.map(({ harness, file, synced }) => {
+      drifted ||= !synced;
+      return [md.code(harness), md.code(file), synced ? "in sync" : "drifted"];
+    });
+    r.reporter.step("Config");
+    r.reporter.markdown(md.table(["Harness", "File", "Status"], rows));
 
     // Merged files exist so machine-local paths stay out of git. A home path in a
     // template means something re-linked or hand-copied live state back in.

@@ -27,7 +27,7 @@ export const ServerSchema = z.discriminatedUnion("transport", [
 
 export type Server = z.infer<typeof ServerSchema>;
 
-/** common/mcp/servers.json */
+/** mcp/servers.json */
 export const ManifestSchema = z.object({
   servers: z.record(ServerSchema).default({}),
   unmanaged: z.record(z.array(z.string())).default({}), // harness -> live ids sync leaves alone

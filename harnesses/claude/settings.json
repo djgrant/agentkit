@@ -1,6 +1,6 @@
 {
   "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/Repos/operations/agentkit/claude/mods/fixup:~/Repos/operations/agentkit/claude/mods/fixup-swap"
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/Repos/operations/agentkit/harnesses/claude/mods/fixup:~/Repos/operations/agentkit/harnesses/claude/mods/fixup-swap"
   },
   "attribution": {
     "commit": "",

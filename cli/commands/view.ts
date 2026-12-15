@@ -27,7 +27,7 @@ export const command = defineCommand({
       r.reporter.step("Secrets");
       r.reporter.markdown(md.table(["Variable", "Status"], secretRows));
       if (referenced.some((name) => !(name in secrets))) {
-        r.reporter.warn("Some secrets are missing — copy common/mcp/secrets.env.example and fill it in.");
+        r.reporter.warn("Some secrets are missing — copy mcp/secrets.env.example and fill it in.");
       }
     }
   },

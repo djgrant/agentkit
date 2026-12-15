@@ -1,8 +1,9 @@
 import { defineCommand } from "@pokit/core";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { REPO } from "../config/paths.ts";
+import { authoredDir, HARNESSES_DIR, REPO } from "../config/paths.ts";
 import { HARNESSES } from "../config/harnesses.ts";
+import { instructionFiles } from "../lib/instructions.ts";
 import { manifest } from "../lib/mcp.ts";
 import { links } from "../lib/links.ts";
 import { mergedConfig } from "../lib/merge.ts";
@@ -71,6 +72,12 @@ export const command = defineCommand({
       });
     }
 
+    for (const entry of instructionFiles()) {
+      if (!entry.synced && !entry.install()) {
+        r.reporter.warn(`Skipped ${entry.live}: move the existing file aside before syncing instructions.`);
+      }
+    }
+
     const { managed, unmanaged } = links.scan();
     const overwrite = new Set<string>(); // dests where the repo was chosen over a real dir
 
@@ -116,7 +123,7 @@ export const command = defineCommand({
       }
       // Identical copies across harnesses => one common skill; divergent copies stay per-harness.
       const common = group.length >= 2 && group.every((g) => tree.equal(g.dest, group[0].dest));
-      const where = common ? `common/${format}/` : `each harness's own ${format}/`;
+      const where = common ? path.relative(REPO, authoredDir("common", format)) + "/" : "each harness's own directory: ";
       const action = await r.prompter.select<"leave" | "adopt" | "delete">({
         message: `${entry} (${format}): ${have} have it, agentkit does not`,
         options: [
@@ -136,10 +143,10 @@ export const command = defineCommand({
         continue;
       }
       if (common) {
-        tree.move(group[0].dest, path.join(REPO, "common", format, entry)); // keep one; the link pass replaces the copies
+        tree.move(group[0].dest, path.join(authoredDir("common", format), entry)); // keep one; the link pass replaces the copies
         for (const g of group.slice(1)) tree.remove(g.dest);
       } else {
-        for (const g of group) tree.move(g.dest, path.join(REPO, g.harness, format, entry)); // divergent: preserve each
+        for (const g of group) tree.move(g.dest, path.join(authoredDir(g.harness, format), entry)); // divergent: preserve each
       }
       r.reporter.success(`adopted ${where}${entry}`);
     }
@@ -150,7 +157,7 @@ export const command = defineCommand({
         await g.activity(name, () => {
           const base = paths.untilde(harness.base);
           for (const file of harness.files ?? []) {
-            symlink.ensure(path.join(REPO, name, file), path.join(base, file), true);
+            symlink.ensure(path.join(HARNESSES_DIR, name, file), path.join(base, file), true);
           }
           for (const [format, native] of Object.entries(harness.formats)) {
             const dir = path.join(base, native);

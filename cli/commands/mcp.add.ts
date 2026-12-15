@@ -14,7 +14,7 @@ export const command = defineCommand({
     server: {
       from: "arg",
       schema: z.string().refine((id) => id in manifest.servers(), "Unknown MCP server"),
-      description: "Server declared in common/mcp/servers.json",
+      description: "Server declared in mcp/servers.json",
       resolve: () => Object.keys(manifest.servers()),
     },
   },

@@ -1,4 +1,4 @@
-// The MCP manifest (common/mcp/servers.json) and its projection onto each
+// The MCP manifest (mcp/servers.json) and its projection onto each
 // harness dialect.
 
 import { SERVERS_FILE, SECRETS_FILE } from "../config/paths.ts";

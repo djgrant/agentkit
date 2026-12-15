@@ -1,7 +1,13 @@
 import * as path from "node:path";
 
 export const REPO = path.resolve(import.meta.dir, "../..");
-export const VENDOR = path.join(REPO, "vendor"); // installed third-party skills: same layout as the repo, gitignored
-export const SERVERS_FILE = path.join(REPO, "common/mcp/servers.json");
-export const SECRETS_FILE = path.join(REPO, "common/mcp/secrets.env");
-export const UNMANAGED_FILE = path.join(REPO, "common/unmanaged.json");
+export const VENDOR = path.join(REPO, "vendor");
+export const HARNESSES_DIR = path.join(REPO, "harnesses");
+export const SERVERS_FILE = path.join(REPO, "mcp/servers.json");
+export const SECRETS_FILE = path.join(REPO, "mcp/secrets.env");
+export const UNMANAGED_FILE = path.join(REPO, "unmanaged.json");
+
+export function authoredDir(scope: string, format: string) {
+  const dir = format === "skill" ? "skills" : format;
+  return scope === "common" ? path.join(REPO, dir) : path.join(HARNESSES_DIR, scope, dir);
+}

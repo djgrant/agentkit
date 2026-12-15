@@ -13,12 +13,13 @@ yarn.lock
 
 # Runtime files
 .screenshots/
+/.generated/
 
 # OS files
 .DS_Store
 
 # MCP secrets + per-target manifests (generated)
-common/mcp/secrets.env
+**/mcp/secrets.env
 **/.agentkit-mcp.json
 **/*.agentkit.bak
 
@@ -30,4 +31,3 @@ common/mcp/secrets.env
 __pycache__/
 
 .playwright*
-

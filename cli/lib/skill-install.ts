@@ -2,7 +2,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { REPO, VENDOR } from "../config/paths.ts";
+import { authoredDir, REPO, VENDOR } from "../config/paths.ts";
 import { SkillFrontmatterSchema, type DiscoveredSkill, type SkillSource } from "../contracts/skills.ts";
 import { files, paths, tree } from "../utils/fs.ts";
 import { text } from "../utils/text.ts";
@@ -78,7 +78,7 @@ export function installSkills(skills: DiscoveredSkill[], targets: string[]) {
     targets.map((target) => ({
       skill,
       destination: path.join(VENDOR, target, "skill", dirName(skill.name)),
-      authored: path.join(REPO, target, "skill", dirName(skill.name)),
+      authored: path.join(authoredDir(target, "skill"), dirName(skill.name)),
     })),
   );
   if (new Set(destinations.map(({ destination }) => destination)).size !== destinations.length) {

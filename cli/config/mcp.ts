@@ -1,5 +1,5 @@
 import * as path from "node:path";
-import { REPO } from "./paths.ts";
+import { HARNESSES_DIR, REPO } from "./paths.ts";
 import { jsonFileStore, tomlTablesStore } from "../lib/store.ts";
 import { object } from "../utils/collections.ts";
 import type { Dialect, Server } from "../contracts/mcp.ts";
@@ -37,7 +37,7 @@ export const DIALECTS: Record<string, Dialect> = {
     render: renderLocalServer,
   },
   opencode: {
-    store: jsonFileStore(path.join(REPO, "opencode/opencode.json"), "mcp"),
+    store: jsonFileStore(path.join(HARNESSES_DIR, "opencode/opencode.json"), "mcp"),
     secrets: "passthrough",
     render: (s, id) => {
       if (s.transport === "http")

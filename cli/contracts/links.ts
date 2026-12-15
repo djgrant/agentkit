@@ -17,5 +17,5 @@ export interface Unmanaged {
   dest: string;
 }
 
-/** common/unmanaged.json `links`: harness -> format -> entries sync leaves alone. */
+/** unmanaged.json `links`: harness -> format -> entries sync leaves alone. */
 export type UnmanagedLinks = Record<string, Record<string, string[]>>;

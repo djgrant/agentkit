@@ -1,5 +1,6 @@
 export interface Harness {
   base: string;
+  instructions?: string;
   formats: Record<string, string>; // repo format dir -> harness's native subdir
   files?: string[]; // config files linked straight into base
   merges?: string[]; // config files the harness writes state into: merged, never linked (see lib/merge.ts)

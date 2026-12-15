@@ -10,7 +10,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { REPO } from "../config/paths.ts";
+import { HARNESSES_DIR } from "../config/paths.ts";
 import { HARNESSES } from "../config/harnesses.ts";
 import type { MergedFile } from "../contracts/harness.ts";
 import { files, paths, symlink } from "../utils/fs.ts";
@@ -23,7 +23,7 @@ export const mergedConfig = {
       merges.map((file) => ({
         harness,
         file,
-        template: path.join(REPO, harness, file),
+        template: path.join(HARNESSES_DIR, harness, file),
         live: path.join(paths.untilde(base), file),
       })),
     ),

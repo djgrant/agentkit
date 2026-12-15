@@ -5,7 +5,7 @@
 
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { REPO, UNMANAGED_FILE, VENDOR } from "../config/paths.ts";
+import { authoredDir, UNMANAGED_FILE, VENDOR } from "../config/paths.ts";
 import { HARNESSES } from "../config/harnesses.ts";
 import type { LinkState, Unmanaged, UnmanagedLinks } from "../contracts/links.ts";
 import { files, paths, symlink } from "../utils/fs.ts";
@@ -17,7 +17,7 @@ export const links = {
   /** The entries the repo would link for a harness/format: common first, harness wins; authored beats vendored. */
   owned(harness: string, format: string) {
     const owned = new Map<string, string>();
-    const dirs = ["common", harness].flatMap((scope) => [path.join(VENDOR, scope, format), path.join(REPO, scope, format)]);
+    const dirs = ["common", harness].flatMap((scope) => [path.join(VENDOR, scope, format), authoredDir(scope, format)]);
     for (const dir of dirs) {
       for (const entry of files.ls(dir)) if (!skippable(entry)) owned.set(entry, path.join(dir, entry));
     }

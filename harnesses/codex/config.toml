@@ -5,7 +5,7 @@
 # Ownership is whatever this file declares: a root key or an exact section here
 # replaces its live counterpart, and everything else in the live file is left
 # alone. So `[tui]` below does not disturb `[tui.model_availability_nux]`, and
-# `[mcp_servers.*]` is absent because those tables come from common/mcp.
+# `[mcp_servers.*]` is absent because those tables come from mcp.
 
 model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"

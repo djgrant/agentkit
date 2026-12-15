@@ -1,7 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { HARNESSES } from "../config/harnesses.ts";
-import { REPO } from "../config/paths.ts";
+import { HARNESSES_DIR, REPO } from "../config/paths.ts";
 import { paths } from "../utils/fs.ts";
 
 const VENDORS = paths.untilde("~/Repos/vendors");
@@ -24,8 +23,8 @@ const SKIP_DIRS = new Set([".git", "node_modules"]);
 /** Refresh the plain-text value stored inside each $snap:function(value) expression. */
 export function refreshSnapshots(): string[] {
   const changed: string[] = [];
-  const roots = ["common", ...Object.keys(HARNESSES)].map((name) => path.join(REPO, name));
-  for (const file of roots.flatMap((root) => [...filesUnder(root)])) {
+  const roots = [HARNESSES_DIR, path.join(REPO, "skills"), path.join(REPO, "mcp")];
+  for (const file of [path.join(REPO, "AGENTS.md"), ...roots.flatMap((root) => [...filesUnder(root)])]) {
     const source = fs.readFileSync(file, "utf8");
     if (!source.includes("$snap:")) continue;
 
