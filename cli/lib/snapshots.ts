@@ -24,7 +24,7 @@ const SKIP_DIRS = new Set([".git", "node_modules"]);
 export function refreshSnapshots(): string[] {
   const changed: string[] = [];
   const roots = [HARNESSES_DIR, path.join(REPO, "tools"), path.join(REPO, "skills"), path.join(REPO, "mcp")];
-  for (const file of [path.join(REPO, "AGENTS.md"), ...roots.flatMap((root) => [...filesUnder(root)])]) {
+  for (const file of roots.flatMap((root) => [...filesUnder(root)])) {
     const source = fs.readFileSync(file, "utf8");
     if (!source.includes("$snap:")) continue;
 

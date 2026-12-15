@@ -5,7 +5,7 @@ import { REPO } from "../config/paths.ts";
 import { files, paths, symlink } from "../utils/fs.ts";
 
 export function instructionFiles(root = REPO, harnesses = HARNESSES) {
-  const shared = path.join(root, "AGENTS.md");
+  const shared = path.join(root, "harnesses", "AGENTS.md");
   const baseText = fs.readFileSync(shared, "utf8");
   return Object.entries(harnesses).flatMap(([harness, { base, instructions }]) => {
     if (!instructions) return [];

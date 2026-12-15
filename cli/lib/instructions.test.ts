@@ -11,7 +11,7 @@ let root: string;
 beforeEach(() => {
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), "agentkit-"));
   root = path.join(tmp, "repo");
-  files.writeText(path.join(root, "AGENTS.md"), "Shared\n");
+  files.writeText(path.join(root, "harnesses/AGENTS.md"), "Shared\n");
 });
 afterEach(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
@@ -28,7 +28,7 @@ test("sync appends only the matching harness rules and detects changes to either
   expect(amp.synced).toBe(true);
   expect(files.readText(amp.live)).toBe("Shared\n\nAmp only\n");
   expect(files.readText(path.join(tmp, "claude/CLAUDE.md"))).toBe("Shared\n");
-  files.writeText(path.join(root, "AGENTS.md"), "Updated\n");
+  files.writeText(path.join(root, "harnesses/AGENTS.md"), "Updated\n");
   expect(scan()[0].synced).toBe(false);
   scan()[0].install();
   expect(files.readText(amp.live)).toBe("Updated\n\nAmp only\n");
@@ -54,7 +54,7 @@ test("each harness switches from shared instructions to its own additions on syn
     expect(entry.install()).toBe(true);
     expect(files.readText(entry.live)).toBe(`Shared\n\n${entry.harness} only\n`);
   }
-  expect(files.readText(path.join(root, "AGENTS.md"))).toBe("Shared\n");
+  expect(files.readText(path.join(root, "harnesses/AGENTS.md"))).toBe("Shared\n");
 });
 
 test("sync leaves personal instructions intact", () => {
