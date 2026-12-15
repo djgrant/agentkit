@@ -153,6 +153,9 @@ export const command = defineCommand({
 
     // Link every owned entry into every harness (adopted names are now owned; owned set is recomputed).
     await r.group("Links", { layout: "sequence" }, async (g) => {
+      await g.activity("rex", () => {
+        symlink.ensure(path.join(REPO, "tools/rex/init.lua"), paths.untilde("~/.config/rex/init.lua"), true);
+      });
       for (const [name, harness] of Object.entries(HARNESSES)) {
         await g.activity(name, () => {
           const base = paths.untilde(harness.base);

@@ -24,8 +24,8 @@ declarations disabled from global sync. Existing unrelated servers are preserved
 ## Shared instructions
 
 Edit [AGENTS.md](AGENTS.md) for rules that apply to every coding harness.
-For Amp-only rules, create `harnesses/amp/AGENTS.md` with just the additions.
-Use the same convention for any other harness. Run `pok sync` after editing
+Add harness-specific rules to `harnesses/<name>/AGENTS.md`, for example
+[harnesses/amp/AGENTS.md](harnesses/amp/AGENTS.md). Run `pok sync` after editing
 either file, then `pok drift` to check the result.
 
 Without additions, sync links the shared file directly. With additions, sync
@@ -63,6 +63,7 @@ exceptions are similarly recorded under `unmanaged` in `mcp/servers.json`.
 - [`mcp`](mcp): server definitions and the ignored `secrets.env` file
 - `vendor`: third-party skills installed by `pok skills add` under `vendor/<scope>/skill/`, outside version control
 - [`harnesses`](harnesses): per-harness config, instructions and extensions
+- [`tools`](tools): tools for running and managing sessions. `pok sync` links [Rex's config](tools/rex/init.lua) into `~/.config/rex/`.
 - [`harnesses/claude/mods`](harnesses/claude/mods): Claude Code mods, loaded through `CLAUDE_CODE_PLUGIN_DIRS` in `harnesses/claude/settings.json`
   - `/fixup <instructions>` rewrites the last completed assistant message in place. The model sees only the revision; the original stays above a compaction marker in the transcript file. `fixup-swap` is its other half: Claude Code won't let a plugin answer a compaction it started itself
 - [`harnesses/pi/extensions`](harnesses/pi/extensions): user-level Pi extensions, symlinked into `~/.pi/agent/extensions` by `pok sync`

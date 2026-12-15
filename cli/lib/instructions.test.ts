@@ -38,6 +38,25 @@ test("sync appends only the matching harness rules and detects changes to either
   expect(files.readText(amp.live)).toBe(files.readText(claude.live));
 });
 
+test("each harness switches from shared instructions to its own additions on sync", () => {
+  const harnesses = Object.fromEntries(Object.entries(HARNESSES).map(([name, config]) =>
+    [name, { ...config, base: path.join(tmp, name) }],
+  ));
+  for (const { harness, live, install } of instructionFiles(root, harnesses)) {
+    const extra = path.join(root, "harnesses", harness, "AGENTS.md");
+    files.writeText(extra, "");
+    expect(install()).toBe(true);
+    expect(files.readText(live)).toBe("Shared\n");
+    files.writeText(extra, `${harness} only`);
+  }
+  for (const entry of instructionFiles(root, harnesses)) {
+    expect(entry.synced).toBe(false);
+    expect(entry.install()).toBe(true);
+    expect(files.readText(entry.live)).toBe(`Shared\n\n${entry.harness} only\n`);
+  }
+  expect(files.readText(path.join(root, "AGENTS.md"))).toBe("Shared\n");
+});
+
 test("sync leaves personal instructions intact", () => {
   const [amp] = scan();
   files.writeText(amp.live, "Personal");

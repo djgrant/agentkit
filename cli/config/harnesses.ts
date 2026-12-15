@@ -10,5 +10,4 @@ export const HARNESSES: Record<string, Harness> = {
   amp: { base: "~/.config/amp", instructions: "AGENTS.md", formats: { skill: "skills", plugin: "plugins" }, merges: ["settings.json"] }, // plugin dir scanned so self-installed plugins surface as unmanaged
   droid: { base: "~/.factory", instructions: "AGENTS.md", formats: { skill: "skills" } },
   pi: { base: "~/.pi/agent", instructions: "AGENTS.md", formats: { command: "prompts", extensions: "extensions" } }, // pi discovers shared skills directly from ~/.agents/skills
-  rex: { base: "~/.config/rex", formats: {}, files: ["init.lua"] }, // not an agent harness, but same config-sync model
 };
